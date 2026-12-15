@@ -1,0 +1,16 @@
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+The arrangement, column headers, documentation and build scripts in this repository are
+released under the Creative Commons Attribution 4.0 International licence.
+
+The underlying statistics belong to their publishers:
+
+* 文部科学省「日本食品標準成分表（八訂）増補2023年」— may be used commercially; the numeric
+  data are not subject to copyright. Conditions: cite the source, state that processing was
+  applied, and do not present the material as a publication of the government.
+* 総務省統計局・国土地理院 — 政府標準利用規約（第2.0版）, compatible with CC BY 4.0.
+
+Suggested credit when reusing the CSVs:
+
+  文部科学省「日本食品標準成分表（八訂）増補2023年」/ 総務省統計局「人口推計」
+  arranged as CSV by shokuhin-seibun.cc and toukei-data.cc
