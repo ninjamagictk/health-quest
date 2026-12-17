@@ -104,6 +104,8 @@ for (const c of curatedFoods) {
       groupName: GROUP_NAMES[group] ?? '',
     },
     per100g: nutrients,
+    ...(c.dish ? { dish: true } : {}),
+    ...(c.note ? { note: c.note } : {}),
   })
 }
 for (const c of compositeFoods) {

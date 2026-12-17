@@ -1,4 +1,5 @@
 import { DEFAULT_GOALS, type AllGoals } from '../domain/config'
+import { validateTemplates, type MealTemplate } from '../domain/quick'
 import type { DailyLog, HabitDef, Meal, SleepLog, Workout } from '../domain/types'
 
 export const SCHEMA_VERSION = 2
@@ -22,6 +23,8 @@ export interface AppData {
   workouts: Workout[]
   daily: Record<string, DailyLog>
   settings: Settings
+  /** いつもの食事（ワンタップ記録用のテンプレート） */
+  templates: MealTemplate[]
   /** 図鑑: 食品ID → 初登録日・確認済みフラグ（NEW表示用） */
   dex: Record<string, { firstSeen: string; seen: boolean }>
   /** 実績: ID → 解除日 */
@@ -50,6 +53,7 @@ export function emptyData(now = new Date()): AppData {
     sleep: [],
     workouts: [],
     daily: {},
+    templates: [],
     settings: defaultSettings(),
     dex: {},
     achievements: {},
@@ -125,6 +129,7 @@ export function migrate(input: unknown): AppData {
     sleep: Array.isArray(v2.sleep) ? (v2.sleep as SleepLog[]).filter((s) => s && isDate(s.date) && isStr(s.bedTime) && isStr(s.wakeTime)) : [],
     workouts: Array.isArray(v2.workouts) ? (v2.workouts as Workout[]).filter((w) => w && isDate(w.date)).map((w) => ({ ...w, strength: w.strength ?? [], cardio: w.cardio ?? [] })) : [],
     daily: v2.daily && typeof v2.daily === 'object' ? (v2.daily as Record<string, DailyLog>) : {},
+    templates: validateTemplates(v2.templates),
     settings: mergeDefaults(base.settings, v2.settings),
     dex: (v2.dex as AppData['dex']) ?? {},
     achievements: (v2.achievements as AppData['achievements']) ?? {},

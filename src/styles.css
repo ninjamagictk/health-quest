@@ -207,3 +207,16 @@ ul.reasons { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; c
 .rating button { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; min-height: 44px; font-weight: 800; }
 .rating button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 h1.page { font-size: 22px; margin: 6px 2px 14px; letter-spacing: 0.02em; }
+
+/* かんたん入力 */
+.quick { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.quick-h { font-size: 12px; font-weight: 800; color: var(--text-2); margin-bottom: 6px; }
+.quick .chips { overflow-wrap: anywhere; }
+.quick-row { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 52px; }
+.quick-row .tiny { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70vw; }
+.quick-recent { width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; font-size: 13px; color: inherit; min-height: 44px; }
+.quick-recent:first-of-type { border-top: 0; }
+.nowrap { white-space: nowrap; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.link-btn { background: none; border: 0; color: var(--accent); font-weight: 700; padding: 4px 6px; }
+.chip.danger { color: var(--danger); border-color: var(--danger); }

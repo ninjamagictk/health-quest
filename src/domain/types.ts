@@ -39,6 +39,8 @@ export interface Food {
   source?: FoodSource
   per100g?: Record<NutrientKey, NutrientValue>
   components?: CompositeComponent[]
+  /** 成分表「調理済み流通食品類」の料理（具材は植物の種類数に数えない） */
+  dish?: boolean
   note?: string
 }
 

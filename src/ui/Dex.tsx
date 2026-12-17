@@ -5,7 +5,7 @@ import { formatJa } from '../domain/dates'
 import type { DexEntry } from '../domain/engine'
 import { Sheet } from './common'
 
-const TABS = ['すべて', '野菜', '果物', '豆類', '穀物', '海藻', '発酵食品', 'ナッツ・種実類', 'きのこ', 'いも', '香辛料', '動物性食品', 'その他'] as const
+const TABS = ['すべて', '野菜', '果物', '豆類', '穀物', '海藻', '発酵食品', 'ナッツ・種実類', 'きのこ', 'いも', '香辛料', '動物性食品', '料理', 'その他'] as const
 type Tab = (typeof TABS)[number]
 
 const inTab = (tab: Tab, cat: string, fermented: boolean) => tab === 'すべて' || (tab === '発酵食品' ? fermented : cat === tab)

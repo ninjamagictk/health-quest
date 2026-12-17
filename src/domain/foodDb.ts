@@ -32,13 +32,21 @@ const aliasIndex: AliasEntry[] = foods
 export type MatchKind = 'exact' | 'contains' | 'none'
 
 /** 入力名から食品を特定。完全一致 → 最長の別名を含む → 見つからない */
+const DISH_MODIFIER = new RegExp('^(' + ['大盛り', '大盛', '特盛', '並盛', '並', '中盛', '小盛り', '小盛', 'ミニ', '手作り', '自家製', '市販', '冷凍', '残り', '昨日の', 'の', 'ご飯', 'ごはん']
+  .map((w) => normalizeText(w)).join('|') + ')*$')
+
 export function matchFood(name: string): { food: Food | null; kind: MatchKind } {
   const n = normalizeText(name)
   if (!n) return { food: null, kind: 'none' }
   const exact = aliasIndex.find((e) => e.key === n)
   if (exact) return { food: exact.food, kind: 'exact' }
   // 別名が2文字以上で、入力に含まれるもの（最長優先）
+  // 料理名は「カレー」⊂「カレーパン」のように別の料理を指しやすい。
+  // 料理名の部分一致は、残りが大盛り・手作りなどの修飾語だけのときに限って認め、
+  // それ以外は（「パン」など別の食品に寄せず）未確定にして候補から選んでもらう
   const contained = aliasIndex.find((e) => e.key.length >= 2 && n.includes(e.key))
+  if (contained?.food.category === '料理' && !DISH_MODIFIER.test(n.replace(contained.key, ''))) return { food: null, kind: 'none' }
+  if (contained && contained.food.category !== '料理' && aliasIndex.some((e) => e.food.category === '料理' && e.key.length >= 2 && n.includes(e.key) && !DISH_MODIFIER.test(n.replace(e.key, '')))) return { food: null, kind: 'none' }
   if (contained) return { food: contained.food, kind: 'contains' }
   return { food: null, kind: 'none' }
 }
